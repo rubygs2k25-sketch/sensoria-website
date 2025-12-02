@@ -1,0 +1,90 @@
+/*
+Sensoria-style single-file React component (Tailwind)
+
+
+How to use:
+1) Create a React app (Vite or CRA) with Tailwind CSS configured.
+2) Save this component as `SensoriaLanding.jsx` and import it in App.jsx.
+3) Tailwind utilities are used for layout; small inline CSS variables control the color theme.
+
+
+This component is a complete responsive landing/booth page inspired by the provided image (greens, wood, gold).
+*/
+
+
+import React from "react";
+
+
+export default function SensoriaLanding() {
+return (
+<div className="min-h-screen bg-wood-pattern bg-cover" style={{
+// CSS variables for theme colors
+"--s-green": "#1f5f3a",
+"--s-soft-green": "#3b8454",
+"--s-gold": "#d4a24a",
+"--s-cream": "#f6f1e6"
+}}>
+
+
+{/* Page wrapper */}
+<header className="bg-[rgba(255,255,255,0.6)] backdrop-blur-sm sticky top-0 z-30">
+<div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+<div className="flex items-center gap-4">
+<div className="w-12 h-12 rounded-lg flex items-center justify-center" style={{background:'var(--s-green)'}}>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="3" y="3" width="18" height="18" rx="3" fill="white" />
+<path d="M6 12h12M12 6v12" stroke="var(--s-green)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+</svg>
+</div>
+<div>
+<h1 className="text-xl font-semibold" style={{color:'var(--s-green)'}}>SENSORIA</h1>
+<p className="text-sm" style={{color:'var(--s-soft-green)'}}>Moroccan Rituals • Artisan Care</p>
+</div>
+</div>
+
+
+<nav className="hidden md:flex gap-6 items-center text-sm">
+<a className="hover:underline" href="#about" style={{color:'var(--s-green)'}}>À propos</a>
+<a className="hover:underline" href="#products" style={{color:'var(--s-green)'}}>Produits</a>
+<a className="hover:underline" href="#contact" style={{color:'var(--s-green)'}}>Contact</a>
+<button className="px-4 py-2 rounded-md font-medium shadow-sm" style={{background:'var(--s-gold)', color:'#2b2b2b'}}>Boutique</button>
+</nav>
+</div>
+</header>
+
+
+<main className="max-w-6xl mx-auto px-6 py-12">
+{/* Hero */}
+<section className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+<div>
+<div className="inline-block px-3 py-1 rounded-md text-xs font-semibold" style={{background:'var(--s-soft-green)', color:'white'}}>Moroccan Rituals</div>
+<h2 className="mt-6 text-4xl md:text-5xl font-extrabold leading-tight" style={{color:'var(--s-green)'}}>Senteurs authentiques, soins artisanaux</h2>
+<p className="mt-4 text-lg text-gray-700 max-w-xl">Découvrez une collection inspirée des rituels marocains: huiles précieuses, beurres traditionnels et coffrets d'expérience sensorielle — présentés dans un univers chaleureux en bois et vert émeraude.</p>
+<div className="mt-6 flex gap-3">
+<a href="#products" className="px-5 py-3 rounded-lg font-semibold shadow" style={{background:'var(--s-green)', color:'#fff'}}>Voir les produits</a>
+<a href="#contact" className="px-5 py-3 rounded-lg font-semibold border" style={{borderColor:'var(--s-green)', color:'var(--s-green)'}}>Nous contacter</a>
+</div>
+
+
+{/* feature strip */}
+<div className="mt-8 grid grid-cols-3 gap-3 text-sm">
+<div className="p-4 rounded-lg bg-[rgba(255,255,255,0.8)] shadow-sm">
+<strong className="block">Artisanal</strong>
+<small className="text-gray-600">Formules naturelles</small>
+</div>
+<div className="p-4 rounded-lg bg-[rgba(255,255,255,0.8)] shadow-sm">
+<strong className="block">Éthique</strong>
+<small className="text-gray-600">Commerce équitable</small>
+</div>
+<div className="p-4 rounded-lg bg-[rgba(255,255,255,0.8)] shadow-sm">
+<strong className="block">Cadeaux</strong>
+<small className="text-gray-600">Coffrets prêts à offrir</small>
+</div>
+</div>
+</div>
+
+
+{/* Visual mock of a product kiosk */}
+<div className="flex justify-center">
+<div className="w-full max-w-sm rounded-2xl overflow-hidden shadow-lg border" style={{borderColor:'rgba(0,0,0,0.06)'}}>
+<div className="p-6" style={{background:'linear-gradient(180deg, rgba(31,95,58,0.05), rgba(255,255,255,0))'}}>
